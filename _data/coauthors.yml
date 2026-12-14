@@ -36,11 +36,11 @@
 
 "brundl":
   - firstname: ["Patrick", "P."]
-    url: https://www.faps.fau.de/person/patrick-bruendl/
+    url: https://www.linkedin.com/in/dr-patrick-br%C3%BCndl-a570a4149/
 
 "scheffler":
   - firstname: ["Benedikt", "B."]
-    url: https://www.faps.fau.de/person/benedikt-scheffler/
+    url: https://www.linkedin.com/in/benedikt-scheffler/
 
 "stoidner":
   - firstname: ["Micha", "M."]
@@ -48,7 +48,7 @@
 
 "nguyen":
   - firstname: ["Huong Giang", "H. G."]
-    url: https://www.faps.fau.de/person/huong-nguyen/
+    url: https://www.linkedin.com/in/dr-huong-nguyen-41b870164/
 
 "franke":
   - firstname: ["Jörg", "J."]
@@ -97,3 +97,11 @@
 "armbruster":
   - firstname: ["Leon", "L."]
     url: https://www.linkedin.com/in/leonarmbruster/
+
+"schulz":
+  - firstname: ["Ferdinand", "F."]
+    url: https://www.linkedin.com/in/ferdinand-schulz-567786278/
+
+"bar":
+  - firstname: ["Eberhard", "E."]
+    url: https://www.linkedin.com/in/eberhard-baer-644715131/
