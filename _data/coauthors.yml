@@ -105,3 +105,11 @@
 "bar":
   - firstname: ["Eberhard", "E."]
     url: https://www.linkedin.com/in/eberhard-baer-644715131/
+
+"erdmann":
+  - firstname: ["Andreas", "A."]
+    url: https://www.linkedin.com/in/andreas-erdmann-b8551a1/
+
+"santos":
+  - firstname: ["Thiago José dos", "T."]
+    url: https://www.linkedin.com/in/thiago-jos%C3%A9-dos-santos-93759a12b/
