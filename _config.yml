@@ -323,7 +323,7 @@ scholar:
 
 # Display different badges withs stats for your publications
 enable_publication_badges:
-  altmetric: true # Altmetric badge (https://www.altmetric.com/products/altmetric-badges/)
+  altmetric: false # Altmetric badge (https://www.altmetric.com/products/altmetric-badges/)
   dimensions: true # Dimensions badge (https://badge.dimensions.ai/)
   google_scholar: false # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
 
@@ -344,6 +344,7 @@ filtered_bibtex_keywords:
     pdf,
     poster,
     preview,
+    publication_categories,
     selected,
     slides,
     supp,
@@ -616,8 +617,8 @@ jsonresume:
   - basics
   - work
   - education
-  - certificates
+  # - certificates # Uncomment to display the certificates in assets/json/resume.json
   - awards
   - languages
   - profiles
-  - others
+  # - others # Uncomment to display the personal interests in assets/json/resume.json

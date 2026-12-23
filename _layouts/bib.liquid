@@ -254,6 +254,21 @@
       {% if entry.website %}
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
       {% endif %}
+      {% if entry.publication_categories and page.url == '/publications/' %}
+        <div class="publication-labels" role="group" aria-label="Publication categories" tabindex="0">
+          {% assign publication_categories = entry.publication_categories | split: '|' %}
+          {% for group in site.data.publication_categories %}
+            {% for category in group[1] %}
+              {% for assigned_category in publication_categories %}
+                {% assign assigned_category = assigned_category | strip %}
+                {% if category == assigned_category %}
+                  <button type="button" class="publication-label publication-label--{{ group[0] }} publication-label--{{ category | slugify }}" data-publication-category="{{ category | escape }}" aria-label="Filter by {{ category | escape }}">{{ category }}</button>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = entry.altmetric or entry.doi or  entry.eprint or entry.pmid or entry.isbn %}
