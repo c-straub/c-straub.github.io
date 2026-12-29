@@ -255,7 +255,7 @@
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
       {% endif %}
       {% if entry.publication_categories and page.url == '/publications/' %}
-        <div class="publication-labels" role="group" aria-label="Publication categories" tabindex="0">
+        <div class="publication-labels" role="group" aria-label="Publication categories">
           {% assign publication_categories = entry.publication_categories | split: '|' %}
           {% for group in site.data.publication_categories %}
             {% for category in group[1] %}

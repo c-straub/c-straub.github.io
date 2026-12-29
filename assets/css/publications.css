@@ -141,23 +141,26 @@ html[data-theme="dark"] .publication-filter-options button[data-empty="true"] {
   border-radius: 8px;
 }
 .publications .links {
+  --continuation-indent: .5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: .24rem;
+  gap: .24rem .3rem;
+  padding-inline-start: var(--continuation-indent);
+}
+/* Keep the first row flush while indenting wrapped labels. */
+.publications ol.bibliography li .links > a.btn:first-child {
+  margin-inline-start: calc(-1 * var(--continuation-indent));
 }
 .publications .links a.btn {
   margin-right: 0;
   flex-shrink: 0;
 }
+.publications .links a.btn:last-of-type {
+  margin-right: .35rem;
+}
 .publications .publication-labels {
-  display: flex;
-  align-items: center;
-  margin-left: .35rem;
-  gap: .3rem;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--global-text-color-light) transparent;
+  display: contents;
 }
 .publications .publication-labels .publication-label {
   flex-shrink: 0;
@@ -170,10 +173,6 @@ html[data-theme="dark"] .publication-filter-options button[data-empty="true"] {
   outline: 2px solid var(--global-theme-color);
   outline-offset: -2px;
 }
-.publications .publication-labels:focus-visible {
-  outline: 2px solid var(--global-theme-color);
-  outline-offset: 2px;
-}
 @media (min-width: 576px) {
   html { scrollbar-gutter: stable; }
   /* The final two grid columns are unused in publication entries. */
@@ -184,7 +183,6 @@ html[data-theme="dark"] .publication-filter-options button[data-empty="true"] {
 .publications [hidden], #publication-filters[hidden], #publication-empty[hidden] { display: none !important; }
 @media (max-width: 575px) {
   #publication-filters { padding: .65rem; }
-  .publications .publication-labels { padding-bottom: 5px; }
   .publication-filter-options .publication-label { padding: .4rem .55rem; }
   #publication-year-options .publication-label { padding-inline: .4rem; }
   #publication-clear-years { margin-left: 0; }
