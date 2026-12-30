@@ -40,7 +40,7 @@
   const yearButtons = Array.from(years, year => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "publication-label publication-label--year";
+    button.className = "category-label publication-label publication-label--year";
     button.textContent = year + " ";
     const count = document.createElement("span");
     count.className = "publication-count";

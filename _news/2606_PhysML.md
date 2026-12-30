@@ -2,6 +2,8 @@
 layout: post
 date: 2026-06-15
 inline: true
+categories: [Conference, Talk]
+highlight: true
 related_posts: false
 ---
 

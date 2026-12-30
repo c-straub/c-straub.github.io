@@ -2,6 +2,8 @@
 layout: post
 date: 2026-01-26
 inline: true
+categories: [Talk]
+highlight: true
 related_posts: false
 ---
 

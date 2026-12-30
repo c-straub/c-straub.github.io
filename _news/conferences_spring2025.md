@@ -2,6 +2,8 @@
 layout: post
 date: 2025-03-24
 inline: true
+categories: [Conference]
+highlight: true
 related_posts: false
 ---
 

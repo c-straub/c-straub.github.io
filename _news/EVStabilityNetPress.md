@@ -2,6 +2,8 @@
 layout: post
 date: 2024-02-05
 inline: true
+categories: [Outreach]
+highlight: true
 related_posts: false
 ---
 

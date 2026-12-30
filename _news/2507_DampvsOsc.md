@@ -2,6 +2,8 @@
 layout: post
 date: 2025-07-17
 inline: true
+categories: [Publication]
+highlight: true
 related_posts: false
 ---
 

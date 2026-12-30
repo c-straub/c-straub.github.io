@@ -1,0 +1,117 @@
+.news {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.news li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+  justify-items: start;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.news li[hidden] {
+  display: none;
+}
+.news-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+}
+.news time {
+  font-size: .9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.news-content {
+  overflow-wrap: anywhere;
+}
+.news-label {
+  --label-bg: #edf0f1;
+  --label-color: #48565e;
+  --label-dark-bg: #343c41;
+  --label-dark-color: #d3dce2;
+}
+.news-label--publication {
+  --label-bg: #e4f0eb;
+  --label-color: #345f50;
+  --label-dark-bg: #2b413a;
+  --label-dark-color: #c3ded3;
+}
+.news-label--conference {
+  --label-bg: #e7eef5;
+  --label-color: #415e78;
+  --label-dark-bg: #303e4d;
+  --label-dark-color: #c7d8eb;
+}
+.news-label--talk {
+  --label-bg: #eeeaf5;
+  --label-color: #5e5077;
+  --label-dark-bg: #40394c;
+  --label-dark-color: #ddd4eb;
+}
+.news-label--milestone {
+  --label-bg: #f4ede2;
+  --label-color: #725b3c;
+  --label-dark-bg: #473c2e;
+  --label-dark-color: #e7d7bd;
+}
+.news-label--outreach {
+  --label-bg: #f4e8e7;
+  --label-color: #784f4d;
+  --label-dark-bg: #493536;
+  --label-dark-color: #ebcecc;
+}
+.news button {
+  cursor: pointer;
+}
+.news button:hover {
+  border-color: currentColor;
+}
+.news button:focus-visible, .news-archive-link:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+.news-archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .8rem;
+  font-weight: 500;
+}
+#news-filters .category-filter-actions {
+  margin-top: .65rem;
+  justify-content: space-between;
+}
+#news-result-count {
+  font-size: .8rem;
+  color: var(--global-text-color-light);
+}
+#news-filters button:disabled {
+  cursor: default;
+  border-color: transparent;
+}
+#news-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+}
+@media (max-width: 575px) {
+  .news li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .4rem;
+  }
+  .news-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .24rem .3rem;
+  }
+  .news time {
+    font-size: .82rem;
+    margin-inline-end: .25rem;
+  }
+}

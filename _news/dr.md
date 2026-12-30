@@ -2,6 +2,8 @@
 layout: post
 date: 2024-03-13
 inline: true
+categories: [Milestone]
+highlight: true
 related_posts: false
 ---
 

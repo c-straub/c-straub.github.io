@@ -1,34 +1,63 @@
-<div class="news">
-  {% if site.news != blank %}
-    {% assign news_size = site.news | size %}
-    <div
-      class="table-responsive"
-      {% if include.limit and site.announcements.scrollable and news_size > 3 %}
-        style="max-height: 60vw"
-      {% endif %}
-    >
-      <table class="table table-sm table-borderless">
-        {% assign news = site.news | reverse %}
-        {% if include.limit and site.announcements.limit %}
-          {% assign news_limit = site.announcements.limit %}
-        {% else %}
-          {% assign news_limit = news_size %}
-        {% endif %}
-        {% for item in news limit: news_limit %}
-          <tr>
-            <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
-            <td>
-              {% if item.inline %}
-                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-              {% else %}
-                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              {% endif %}
-            </td>
-          </tr>
+<link rel="stylesheet" href="{{ '/assets/css/category-filters.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}">
+
+{% assign news = site.news | sort: 'date' | reverse %}
+{% if include.limit %}
+  {% assign news = news | where: 'highlight', true | slice: 0, site.announcements.limit %}
+{% elsif news.size > 0 %}
+  {% assign categories = '' | split: ',' %}
+  {% for item in news %}
+    {% assign categories = categories | concat: item.categories %}
+  {% endfor %}
+  {% assign categories = categories | uniq %}
+  <details id="news-filters" class="category-filters" hidden>
+    <summary>Browse by categories</summary>
+    <div class="category-filter-content">
+      <div class="category-filter-options" role="group" aria-label="News categories">
+        {% for category in categories %}
+          <button type="button" class="category-label news-label news-label--{{ category | slugify }}" data-filter-category="{{ category | escape }}" aria-pressed="false">
+            {{ category | escape }} <span class="news-count"></span>
+          </button>
         {% endfor %}
-      </table>
+      </div>
+      <div class="category-filter-actions">
+        <button type="button" class="category-filter-action" data-clear-filters>Clear all filters</button>
+        <span id="news-result-count" role="status"></span>
+      </div>
     </div>
-  {% else %}
-    <p>No news so far...</p>
-  {% endif %}
-</div>
+  </details>
+  <div id="news-empty" hidden>
+    <p>No news items match the selected filters.</p>
+    <button type="button" class="category-filter-action" data-clear-filters>Clear all filters</button>
+  </div>
+  <script defer src="{{ '/assets/js/news-filters.js' | relative_url }}"></script>
+{% endif %}
+
+{% if news.size > 0 %}
+  <ul class="news" role="list">
+    {% for item in news %}
+      <li>
+        <div class="news-meta">
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d, %Y' }}</time>
+          {% for category in item.categories %}
+            {% capture label_class %}category-label news-label news-label--{{ category | slugify }}{% endcapture %}
+            {% if include.limit %}
+              <span class="{{ label_class }}">{{ category | escape }}</span>
+            {% else %}
+              <button type="button" class="{{ label_class }}" data-news-category="{{ category | escape }}" aria-label="Filter by {{ category | escape }}">{{ category | escape }}</button>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="news-content">
+          {% if item.inline %}
+            {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+          {% else %}
+            <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No news so far...</p>
+{% endif %}

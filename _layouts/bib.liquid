@@ -262,7 +262,7 @@
               {% for assigned_category in publication_categories %}
                 {% assign assigned_category = assigned_category | strip %}
                 {% if category == assigned_category %}
-                  <button type="button" class="publication-label publication-label--{{ group[0] }} publication-label--{{ category | slugify }}" data-publication-category="{{ category | escape }}" aria-label="Filter by {{ category | escape }}">{{ category }}</button>
+                  <button type="button" class="category-label publication-label publication-label--{{ group[0] }} publication-label--{{ category | slugify }}" data-publication-category="{{ category | escape }}" aria-label="Filter by {{ category | escape }}">{{ category }}</button>
                 {% endif %}
               {% endfor %}
             {% endfor %}

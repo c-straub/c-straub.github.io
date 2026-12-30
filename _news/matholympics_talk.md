@@ -2,6 +2,8 @@
 layout: post
 date: 2025-02-23
 inline: true
+categories: [Outreach, Talk]
+highlight: true
 related_posts: false
 ---
 
